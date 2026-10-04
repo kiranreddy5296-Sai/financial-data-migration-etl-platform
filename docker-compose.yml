@@ -1,0 +1,51 @@
+services:
+
+  source-db:
+    image: postgres:16
+    container_name: legacy_financial_db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${SOURCE_DB_NAME}
+      POSTGRES_USER: ${SOURCE_DB_USER}
+      POSTGRES_PASSWORD: ${SOURCE_DB_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - source_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SOURCE_DB_USER} -d ${SOURCE_DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
+  target-db:
+    image: postgres:16
+    container_name: modern_financial_db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${TARGET_DB_NAME}
+      POSTGRES_USER: ${TARGET_DB_USER}
+      POSTGRES_PASSWORD: ${TARGET_DB_PASSWORD}
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - target_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TARGET_DB_USER} -d ${TARGET_DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
+volumes:
+  source_postgres_data:
+  target_postgres_data:

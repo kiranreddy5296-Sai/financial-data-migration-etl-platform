@@ -1,0 +1,27 @@
+# Environment variables / secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Generated data
+data/synthetic/*.csv
+data/synthetic/*.parquet
+
+# PySpark
+.sparkStaging/
+metastore_db/
+derby.log
